@@ -1,0 +1,181 @@
+/* ==========================================================================
+   FILE 2: static/css/components/metrics.css
+   ========================================================================= */
+
+/* --- 1. Technical Insights Structural Layout --- */
+
+.technical-insights-panel {
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xxl);
+}
+
+.technical-insights-panel__divider {
+    border: none;
+    height: 1px;
+    background-color: var(--color-border-subtle);
+    margin-bottom: var(--spacing-xxl);
+}
+
+/* --- 2. Premium Architecture Chip Rows --- */
+
+.tech-tokens-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs) var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+}
+
+.tech-tag-chip {
+    font-family: "JetBrains Mono", "SF Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-xxs) var(--spacing-sm);
+    transition: color var(--duration-fast) var(--ease-utility), border-color var(--duration-fast) var(--ease-utility);
+}
+
+.tech-tag-chip:hover {
+    color: var(--color-text-main);
+    border-color: var(--color-text-muted);
+}
+
+/* --- 3. High-Density Mathematical Metrics Grid --- */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+}
+
+.metrics-card {
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+}
+
+.metrics-card__value {
+    font-family: "JetBrains Mono", "SF Mono", monospace;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-text-main);
+    margin-bottom: var(--spacing-xs);
+}
+
+.metrics-card__value--accent {
+    color: var(--color-accent-success);
+}
+
+.metrics-card__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-main);
+    margin-bottom: var(--spacing-xs);
+}
+
+.metrics-card__description {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+}
+
+/* --- 4. Minimalist Engineering Footer --- */
+
+.app-footer {
+    width: 100%;
+    background-color: var(--color-bg-main);
+    border-top: 1px solid var(--color-border-subtle);
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+    margin-top: auto;
+}
+
+.app-footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.app-footer__meta-block {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-family: "JetBrains Mono", "SF Mono", monospace;
+    font-size: 11px;
+}
+
+.app-footer__identity {
+    font-weight: 700;
+    color: var(--color-text-main);
+}
+
+.app-footer__separator {
+    color: var(--color-text-muted);
+}
+
+.app-footer__license {
+    color: var(--color-text-secondary);
+}
+
+.app-footer__engine-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-xxs) var(--spacing-sm);
+}
+
+.app-footer__badge {
+    font-family: "JetBrains Mono", "SF Mono", monospace;
+    font-size: 11px;
+    color: var(--color-text-muted);
+}
+
+.app-footer__action-links {
+    display: flex;
+    align-items: center;
+}
+
+.app-footer__link {
+    font-family: "JetBrains Mono", "SF Mono", monospace;
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color var(--duration-fast) var(--ease-utility);
+}
+
+.app-footer__link:hover {
+    color: var(--color-text-main);
+}
+
+/* --- 5. Fluid Responsive Boundary Breakpoints --- */
+
+@media (min-width: 640px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .app-footer__inner {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .app-footer__engine-badges {
+        justify-content: flex-start;
+    }
+}

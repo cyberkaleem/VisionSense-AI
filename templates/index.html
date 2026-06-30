@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionSense AI — Premium Scene Classification Workbench</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/workspace.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/analytics.css') }}">
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/components/metrics.css') }}">
+</head>
+<body class="site-root">
+
+    <header class="app-header" role="banner">
+        <div class="view-wrapper app-header__inner">
+            <div class="app-header__identity">
+                <span class="app-header__logo">VISIONSENSE AI</span>
+                <div class="app-header__status-badge" role="status" aria-live="polite">
+                    <span class="app-header__status-dot" aria-hidden="true"></span>
+                    <span class="app-header__status-text">MODEL: ONLINE</span>
+                </div>
+            </div>
+            <nav class="app-header__navigation" role="navigation" aria-label="Primary Source Redirect">
+                <a href="#" class="app-header__action-link" target="_blank" rel="noopener noreferrer" data-js="github-redirect" aria-label="View Project Source Code Repository on GitHub">
+                    <span class="app-header__icon-slot" aria-hidden="true"></span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div id="toast-layer" class="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+    <main class="view-container" role="main">
+
+        <section class="hero-upload-workspace" id="workspace" aria-labelledby="workspace-title">
+            <div class="view-wrapper">
+                
+                <div class="hero-upload-workspace__header" data-js="workspace-header">
+                    <p class="hero-upload-workspace__eyebrow" id="workspace-title">ENVIRONMENTAL COMPUTER VISION</p>
+                    <h1 class="hero-upload-workspace__headline">AI-powered landscape scene classification.</h1>
+                </div>
+
+                <div class="hero-upload-workspace__sandbox-grid hero-upload-workspace__sandbox-grid--idle" data-js="sandbox-grid">
+                    
+                    <article class="workspace-capture">
+                        <h2 class="u-visually-hidden">Image Capture and Source Pipeline</h2>
+                        
+                        <div id="dropzone-root" class="workspace-capture__dropzone workspace-capture__dropzone--visible" data-js="dropzone-container">
+                            <label for="file-capture-input" class="workspace-capture__dropzone-label">
+                                <span class="workspace-capture__dropzone-icon" aria-hidden="true"></span>
+                                <span class="workspace-capture__dropzone-text">Drag and drop scene image or click to browse</span>
+                                <input type="file" id="file-capture-input" class="u-visually-hidden" accept=".jpg, .jpeg, .png" data-js="dropzone-input" aria-describedby="upload-constraints">
+                                <span id="upload-constraints" class="workspace-capture__dropzone-subtext">Supports JPG, PNG. Automated hardware-level scaling to 224×224×3 tensor format.</span>
+                            </label>
+                        </div>
+
+                        <figure id="preview-canvas" class="workspace-capture__preview-canvas u-display-none" data-js="preview-canvas">
+                            <div class="workspace-capture__image-wrapper">
+                                <img src="" alt="User uploaded environment topography preview" class="workspace-capture__rendering-node" data-js="preview-image">
+                                <div class="workspace-capture__matrix-overlay" aria-hidden="true"></div>
+                            </div>
+                            <figcaption class="u-visually-hidden">Image grid analysis matrix active view window</figcaption>
+                        </figure>
+
+                        <div class="workspace-capture__action-bar u-display-none" data-js="action-bar">
+                            <button type="button" id="cta-run-inference" class="btn-primary" data-js="btn-inference" aria-label="Execute MobileNetV2 pipeline inference on staged target image">
+                                <span class="btn-primary__text" data-js="btn-text">Run Inference</span>
+                            </button>
+                            <button type="button" id="cta-reset-canvas" class="btn-secondary" data-js="btn-reset" aria-label="Clear active image asset selection and return matrix array to configuration state">
+                                <span class="btn-secondary__text">Clear Asset</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="workspace-telemetry">
+                        <h2 class="u-visually-hidden">Inference Engine Telemetry & Analytics Output</h2>
+
+                        <div id="inference-ticker-overlay" class="workspace-telemetry__ticker-stack u-display-none" data-js="ticker-overlay" aria-live="polite" aria-atomic="true">
+                            <div class="workspace-telemetry__ticker-row" data-js="ticker-step-1">
+                                <span class="workspace-telemetry__ticker-icon" aria-hidden="true"></span>
+                                <span class="workspace-telemetry__ticker-text">Uploading Image Array...</span>
+                            </div>
+                            <div class="workspace-telemetry__ticker-row" data-js="ticker-step-2">
+                                <span class="workspace-telemetry__ticker-icon" aria-hidden="true"></span>
+                                <span class="workspace-telemetry__ticker-text">Normalizing Tensor Parameters to 224×224×3...</span>
+                            </div>
+                            <div class="workspace-telemetry__ticker-row" data-js="ticker-step-3">
+                                <span class="workspace-telemetry__ticker-icon" aria-hidden="true"></span>
+                                <span class="workspace-telemetry__ticker-text">Running MobileNetV2 Inference Layer Pipeline...</span>
+                            </div>
+                            <div class="workspace-telemetry__ticker-row" data-js="ticker-step-4">
+                                <span class="workspace-telemetry__ticker-icon" aria-hidden="true"></span>
+                                <span class="workspace-telemetry__ticker-text">Generating Output Confidence Tensors...</span>
+                            </div>
+                        </div>
+
+                        <div id="inference-payload-root" class="workspace-telemetry__payload-wrapper u-display-none" data-js="telemetry-payload">
+                            
+                            <div id="prediction-hero-card" class="prediction-card" data-js="prediction-card" aria-live="polite">
+                                <div class="prediction-card__telemetry-meta">
+                                    <span class="prediction-card__log-marker">INFERENCE STATUS: SUCCESS</span>
+                                    <span class="prediction-card__timer-string" data-js="meta-duration">DURATION: --ms</span>
+                                </div>
+                                <div class="prediction-card__core-payload">
+                                    <h3 class="prediction-card__title" data-js="winner-class-title">--</h3>
+                                    <div class="prediction-card__metrics-row">
+                                        <span class="prediction-card__precision-value" data-js="winner-precision-value">--%</span>
+                                        <div class="prediction-card__confidence-badge" data-js="winner-badge-container">
+                                            <span class="prediction-card__badge-text" data-js="winner-badge-text">-- CONFIDENCE</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="probability-panel" class="analytics-panel">
+                                <h4 class="analytics-panel__header-title">PROBABILITY TENSOR DISTRIBUTION MAP</h4>
+                                <div class="analytics-panel__distribution-stack" data-js="distribution-container">
+                                    
+                                    <div class="analytics-panel__row" data-js-class-row="Buildings">
+                                        <span class="analytics-panel__row-title">Buildings</span>
+                                        <div class="analytics-panel__track-bg" aria-hidden="true">
+                                            <div class="analytics-panel__track-filled" data-js-filled-bar="Buildings"></div>
+                                        </div>
+                                        <span class="analytics-panel__row-percentage" data-js-percentage-value="Buildings">--%</span>
+                                    </div>
+
+                                    <div class="analytics-panel__row" data-js-class-row="Forest">
+                                        <span class="analytics-panel__row-title">Forest</span>
+                                        <div class="analytics-panel__track-bg" aria-hidden="true">
+                                            <div class="analytics-panel__track-filled" data-js-filled-bar="Forest"></div>
+                                        </div>
+                                        <span class="analytics-panel__row-percentage" data-js-percentage-value="Forest">--%</span>
+                                    </div>
+
+                                    <div class="analytics-panel__row" data-js-class-row="Glacier">
+                                        <span class="analytics-panel__row-title">Glacier</span>
+                                        <div class="analytics-panel__track-bg" aria-hidden="true">
+                                            <div class="analytics-panel__track-filled" data-js-filled-bar="Glacier"></div>
+                                        </div>
+                                        <span class="analytics-panel__row-percentage" data-js-percentage-value="Glacier">--%</span>
+                                    </div>
+
+                                    <div class="analytics-panel__row" data-js-class-row="Mountain">
+                                        <span class="analytics-panel__row-title">Mountain</span>
+                                        <div class="analytics-panel__track-bg" aria-hidden="true">
+                                            <div class="analytics-panel__track-filled" data-js-filled-bar="Mountain"></div>
+                                        </div>
+                                        <span class="analytics-panel__row-percentage" data-js-percentage-value="Mountain">--%</span>
+                                    </div>
+
+                                    <div class="analytics-panel__row" data-js-class-row="Sea">
+                                        <span class="analytics-panel__row-title">Sea</span>
+                                        <div class="analytics-panel__track-bg" aria-hidden="true">
+                                            <div class="analytics-panel__track-filled" data-js-filled-bar="Sea"></div>
+                                        </div>
+                                        <span class="analytics-panel__row-percentage" data-js-percentage-value="Sea">--%</span>
+                                    </div>
+
+                                    <div class="analytics-panel__row" data-js-class-row="Street">
+                                        <span class="analytics-panel__row-title">Street</span>
+                                        <div class="analytics-panel__track-bg" aria-hidden="true">
+                                            <div class="analytics-panel__track-filled" data-js-filled-bar="Street"></div>
+                                        </div>
+                                        <span class="analytics-panel__row-percentage" data-js-percentage-value="Street">--%</span>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="technical-insights-panel" aria-labelledby="insights-title">
+            <div class="view-wrapper">
+                
+                <hr class="technical-insights-panel__divider" aria-hidden="true">
+                
+                <h2 class="u-visually-hidden" id="insights-title">Model Structural Engineering Specifications & Benchmarks</h2>
+
+                <div class="tech-tokens-row" aria-label="Framework Technology Stack Identifiers Tag Array">
+                    <span class="tech-tag-chip">TensorFlow</span>
+                    <span class="tech-tag-chip">Keras</span>
+                    <span class="tech-tag-chip">MobileNetV2</span>
+                    <span class="tech-tag-chip">Transfer Learning</span>
+                    <span class="tech-tag-chip">Fine-Tuned (Top 30 Layers)</span>
+                    <span class="tech-tag-chip">224×224×3 Input</span>
+                    <span class="tech-tag-chip">Two-Phase Training</span>
+                </div>
+
+                <div class="metrics-grid">
+                    
+                    <div class="metrics-card">
+                        <span class="metrics-card__value metrics-card__value--accent">90.83%</span>
+                        <h3 class="metrics-card__title">Test Accuracy Benchmark</h3>
+                        <p class="metrics-card__description">Evaluated verification score calculated explicitly across out-of-sample holdout validation distributions.</p>
+                    </div>
+
+                    <div class="metrics-card">
+                        <span class="metrics-card__value">0.2445</span>
+                        <h3 class="metrics-card__title">Categorical Cross-Entropy Loss</h3>
+                        <p class="metrics-card__description">Objective loss error profile trace line generated during convergence verification metrics validations.</p>
+                    </div>
+
+                    <div class="metrics-card">
+                        <span class="metrics-card__value">6 Classes / 224×224</span>
+                        <h3 class="metrics-card__title">Structural Context Targets</h3>
+                        <p class="metrics-card__description">Input boundaries matching explicit landscape geometries mapped dynamically inside layer arrays.</p>
+                    </div>
+
+                    <div class="metrics-card">
+                        <span class="metrics-card__value">Two-Phase Optimization</span>
+                        <h3 class="metrics-card__title">Transfer Training Routine</h3>
+                        <p class="metrics-card__description">Phase 1 locks base extractor variables; Phase 2 releases upper 30 tracking nodes for deep domain fine-tuning.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer" role="contentinfo">
+        <div class="view-wrapper app-footer__inner">
+            <div class="app-footer__meta-block">
+                <span class="app-footer__identity">VisionSense AI</span>
+                <span class="app-footer__separator" aria-hidden="true">•</span>
+                <span class="app-footer__license">Open-Source Academic Inference Sandbox</span>
+            </div>
+            <div class="app-footer__engine-badges" aria-label="System Backend Engineering Stack References">
+                <span class="app-footer__badge">Engine: TensorFlow</span>
+                <span class="app-footer__badge">Keras</span>
+                <span class="app-footer__badge">MobileNetV2</span>
+                <span class="app-footer__badge">Flask</span>
+            </div>
+            <div class="app-footer__action-links">
+                <a href="#" class="app-footer__link" target="_blank" rel="noopener noreferrer" data-js="github-footer-link">GitHub Repository Source</a>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
